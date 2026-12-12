@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-scene-h3-bridge-offline"
+description = "Offline-ready, memory-guarded repackaging of comfyui_scene_h3_bridge with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-scene-h3-bridge-offline"
+Upstream = "https://github.com/lufei-monkey/comfyui_scene_h3_bridge.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui_scene_h3_bridge (Offline)"
+Icon = ""
