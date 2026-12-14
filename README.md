@@ -1,25 +1,20 @@
-# comfyui scene h3 bridge
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Scene H3 Bridge · 按镜头编号同步截取视频帧和音轨"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/086-scene-slice.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 按场景 JSON 中的镜头编号从整批视频帧中截取片段，并按帧率同步切分可选音轨。输出包含帧数、时长和文件名前缀，便于逐镜头处理。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/086-scene-slice.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["输入整段视频帧与音轨"] --> B["接入镜头列表"] --> C["指定镜头编号与帧率"] --> D["取出同步切分的音视频"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![输入整段视频帧与音轨 → 接入镜头列表 → 指定镜头编号与帧率 → 取出同步切分的音视频](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-scene-h3-bridge-offline@1.0.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-scene-h3-bridge-offline@1.0.4 --mode local --no-deps 
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -43,17 +38,7 @@ comfy node install comfyui-scene-h3-bridge-offline@1.0.4 --mode local --no-deps 
 
 工作流标识 `SceneH3Slice`　·　菜单 `video/SceneDetect H3 Bridge`
 
-```mermaid
-flowchart LR
-    N["SceneDetect   完整镜头裁切 H3"]
-    A["images · IMAGE<br/>scenes_json · STRING<br/>scene_index · INT<br/>fps · FLOAT"] -->|必填| N
-    B["audio · AUDIO"] -->|可选| N
-    N -->|输出| Z["frames · IMAGE<br/>audio · AUDIO<br/>frame_count · INT<br/>duration · FLOAT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SceneDetect → 完整镜头裁切（H3） · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,6 +53,10 @@ flowchart LR
 | 输出 4 | `duration` | `FLOAT` | 浮点数 |
 | 输出 5 | `filename_prefix` | `STRING` | 文本 |
 | 输出 6 | `scene_info` | `STRING` | 文本 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
