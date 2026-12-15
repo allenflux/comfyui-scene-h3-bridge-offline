@@ -1,40 +1,75 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Scene H3 Bridge · 按镜头编号同步截取视频帧和音轨"></h1>
+# Scene H3 Bridge
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/086-scene-slice.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-按场景 JSON 中的镜头编号从整批视频帧中截取片段，并按帧率同步切分可选音轨。输出包含帧数、时长和文件名前缀，便于逐镜头处理。
+## 简介
 
-## 使用示例
+按场景 JSON 中的镜头编号从整批视频帧中截取片段，并按帧率同步切分可选音轨。
 
-![输入整段视频帧与音轨 → 接入镜头列表 → 指定镜头编号与帧率 → 取出同步切分的音视频](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 通过 `scene_index` 从镜头列表选择片段
+- 可根据视频帧率同步裁剪音轨
+- 返回帧数、片段时长、文件名前缀和镜头信息
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>按镜头编号同步截取音视频</summary>
+
+把整段视频帧与镜头列表一起接入，按镜头编号取出对应片段。接入音轨时，用视频帧率同步切分音频，并用返回的文件名前缀区分镜头。
+
+相关节点　[SceneDetect → 完整镜头裁切（H3）](#node-1)
+
+![按镜头编号同步截取音视频](docs-cn/art/workflow.svg)
+
+![SceneDetect → 完整镜头裁切（H3） 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>读取第二个镜头的帧数</summary>
+
+把五帧序列在帧索引 `2` 处分段，选择第二个镜头并读取 `frame_count`。
+
+示例节点　[SceneDetect → 完整镜头裁切（H3）](#node-1)
+
+![读取第二个镜头的帧数](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[读取第二个镜头的帧数 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/086-scene-slice.json)
+
+预览文本应包含 `3`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-scene-h3-bridge-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **SceneDetect → 完整镜头裁切（H3）**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `SceneDetect → 完整镜头裁切（H3）`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [SceneDetect → 完整镜头裁切（H3）](#node-1) | `SceneH3Slice` | 4 / 1 | `IMAGE` · `AUDIO` · `INT` … |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### SceneDetect → 完整镜头裁切（H3）
+<details>
+<summary>SceneDetect → 完整镜头裁切（H3）</summary>
 
 工作流标识 `SceneH3Slice`　·　菜单 `video/SceneDetect H3 Bridge`
 
@@ -54,13 +89,13 @@ comfy node install comfyui-scene-h3-bridge-offline@1.0.4 --mode local --no-deps 
 | 输出 5 | `filename_prefix` | `STRING` | 文本 |
 | 输出 6 | `scene_info` | `STRING` | 文本 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
